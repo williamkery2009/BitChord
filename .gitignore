@@ -50,3 +50,7 @@ AGENTS.md
 
 # Claude Code session files (launch configs, worktrees)
 .claude/
+
+# built by native/karaoke-fft/build-android.sh
+app/src/main/jniLibs/*/libbitchord_fft.so
+native/karaoke-fft/target/

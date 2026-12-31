@@ -27,7 +27,14 @@ internal object KaraokeFft {
         }
     }
 
+    /** The Rust build of the same transform, absent on desktop and on builds made without it. */
+    private val native: Boolean = runCatching { System.loadLibrary("bitchord_fft") }.isSuccess
+
     fun transform(re: FloatArray, im: FloatArray, inverse: Boolean) {
+        if (native) KaraokeFftNative.transform(re, im, inverse) else transformKotlin(re, im, inverse)
+    }
+
+    private fun transformKotlin(re: FloatArray, im: FloatArray, inverse: Boolean) {
         for (i in 0 until SIZE) {
             val j = REVERSED[i]
             if (i < j) {
